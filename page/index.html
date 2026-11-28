@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; img-src 'self' data: https://upload-bbs.miyoushe.com"
+    >
+    <meta
+      http-equiv="X-Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; img-src 'self' data: https://upload-bbs.miyoushe.com"
+    >
+    <link rel="stylesheet" href="./index.css">
+    <title>棱泽启动器</title>
+  </head>
+  <body>
+    <div class="top">
+        <div class="top-right">
+            <a class="minimize"><img src="../src/最小化.svg" alt="最小化" width="20px" height="20px"></a>
+            <a class="close"><img src="../src/关闭.svg" alt="关闭" width="15px" height="15px"></a>
+        </div>
+    </div>
+    <div class="content">
+        <div class="left">
+            <div class="left-top">
+                <img src="../src/logo.png" alt="logo" width="40px" height="40px">
+            </div>
+            <div class="left-bottom">
+                <div class="left-bottom-item-list">
+                    <div class="left-bottom-item">
+                        <div class="left-bottom-item-border"></div>
+                        <div class="left-bottom-item-tip">SCP:彻底失控</div>
+                        <img src="../src/game1.png" alt="游戏1" width="30px" height="30px">
+                    </div>
+                </div>
+                <!-- 临时移除 -->
+                <!-- <div class="left-bottom-menu">
+                    <div class="left-bottom-item"></div>
+                </div> -->
+            </div>
+        </div>
+        <div class="right">
+            <div class="right-game1 active">
+                <div class="right-game1-left">
+                    <img src="../src/game1/logo_2x.png" alt="游戏Logo" width="256px" height="144px">
+                </div>
+                <div class="right-game1-right-top">
+                    <a class="start">
+                        <span>启动游戏</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+  </body>
+  <script src="./index.js"></script>
+</html>

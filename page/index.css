@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: '../src/Alibaba-PuHuiTi-Bold.ttf';
+  /* 禁用文本选择 */
+  user-select: none;
+}
+/* 颜色表 */
+*{
+    --primary-color: rgb(0, 107, 201);
+    --primary-color-hover: rgb(0, 83, 153);
+}
+.top {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 60px;
+  /* background-color: #ff0000; */
+  /* electron 拖动 */
+  -webkit-app-region: drag;
+}
+.top-right {
+  position: absolute;
+  right: 0px;
+  top: 10px;
+  z-index: 100;
+  /* 按钮区域不参与拖动，否则点击不到 */
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top-right a {
+  cursor: pointer;
+  /* 按钮不参与窗口拖动，保证可点击 */
+  -webkit-app-region: no-drag;
+  margin-right: 10px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top-right a:hover {
+    background-color: black;
+}
+.top-right a img {
+  /* 父级 a 已用 flex 居中，这里只需去掉外边距，避免图标偏移 */
+  display: block;
+}
+.content {
+  width: 100%;
+  height: calc(100vh - 60px);
+  /* background-color: #00ff00; */
+}
+.left {
+    width: 70px;
+    height: 100vh;
+    top: 0;
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+}
+.left-top {
+  margin-top: 15px;
+}
+.left-top img {
+  width: 40px;
+  height: 40px;
+}
+.left-bottom{
+    margin-bottom: 15px;
+}
+.left-bottom-item{
+    position: relative;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    width: 40px;
+    height: 40px;
+}
+.left-bottom-item img{
+    display: block;
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+}
+.left-bottom-item::after{
+    /* 悬浮遮罩：覆盖在图标上的一层半透明色块，默认完全透明 */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+.left-bottom-item:hover::after{
+    /* 鼠标悬浮时遮罩淡入，压暗图标形成高亮反馈 */
+    opacity: 1;
+}
+.left-bottom-item-border{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.left-bottom-item-tip{
+    /* 浮于右侧的提示 */
+    position: absolute;
+    left: 120%;
+    top: 50%;
+    z-index: 2;
+    transform: translate(4px, -50%);
+    padding: 8px 15px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.75);
+    color: #000000;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    pointer-events: none;
+    /* 默认隐藏，悬浮时淡入 */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+.left-bottom-item:hover .left-bottom-item-tip{
+    opacity: 1;
+    visibility: visible;
+}
+.left-bottom-item-list{
+    width: 40px;
+}
+.left-bottom-menu{
+    border-bottom: 1px solid #fff;
+    width: 40px;
+    height: 40px;
+    margin-top: 10px;
+}
+.right {
+  left: 70px;
+  position: absolute;
+  width: calc(100% - 70px);
+  height: calc(100vh - 60px);
+  /* background-color: rgba(255, 0, 0, 0.5); */
+}
+body{
+    background-image: url('../src/game1/library_hero_2x.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+.right-game1.active{
+    display: block;
+}
+.right-game1{
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+.right-game1-left{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.right-game1-left img{
+    padding-left: 50px;
+}
+.right-game1-right-top{
+    width: calc(100% - 100px);
+    height: 60px;
+    /* background-color: #00ff00; */
+    bottom: 50px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.start{
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    display: block;
+    width: 200px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.start:hover{
+    background-color: var(--primary-color-hover);
+}
